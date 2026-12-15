@@ -82,7 +82,7 @@ a:focus-visible {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(.85rem, 3vw, 3.2rem);
+  gap: clamp(.65rem, 2.4vw, 2.7rem);
   font-size: clamp(.91rem, 1.58vw, 1.45rem);
 }
 
@@ -346,6 +346,16 @@ h1 {
 }
 
 @media (max-width: 700px) {
+  .header-inner { flex-wrap: wrap; gap: .25rem; padding-top: .55rem; }
+  .site-nav {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 .65rem;
+    font-size: clamp(.77rem, 3.25vw, .98rem);
+  }
+  .site-nav a { min-height: 2.85rem; }
+
   .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-card { min-height: 4.4rem; }
 }
@@ -357,15 +367,6 @@ h1 {
 }
 
 @media (max-width: 600px) {
-  .header-inner { flex-wrap: wrap; gap: .25rem; padding-top: .55rem; }
-  .site-nav {
-    flex: 1 0 100%;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 .65rem;
-    font-size: clamp(.77rem, 3.25vw, .98rem);
-  }
-  .site-nav a { min-height: 2.85rem; }
   .hero { display: block; min-height: 0; }
   .hero h1 { font-size: clamp(1.95rem, 7.4vw, 2.65rem); }
   .hero-inner { padding-block: .45rem .9rem; }
@@ -385,8 +386,22 @@ h1 {
   .section-card span { padding-inline-start: .35rem; }
 }
 
+@media (max-width: 450px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: .35rem;
+  }
+  .site-nav a {
+    grid-column: span 2;
+    justify-self: center;
+    min-height: 2.35rem;
+  }
+  .site-nav a:nth-last-child(-n + 2) { grid-column: span 3; }
+}
+
 @media (max-width: 360px) {
-  .site-nav { column-gap: .35rem; }
+  .hero-art { height: clamp(4.25rem, 12svh, 6rem); }
   .portal { padding-block: .6rem; }
   .section-card { grid-template-columns: 1.05rem minmax(0, 1fr); min-height: 4rem; }
   .section-card span { padding-inline-start: 0; border-inline-start: 0; }
