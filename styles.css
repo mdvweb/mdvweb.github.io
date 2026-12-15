@@ -108,7 +108,7 @@ a:focus-visible {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  min-height: clamp(25rem, 30.5vw, 34rem);
+  min-height: clamp(17.5rem, 47svh, 34rem);
   display: grid;
   align-items: center;
   border-bottom: 1px solid #345160;
@@ -127,7 +127,7 @@ a:focus-visible {
 .hero-art img {
   display: block;
   object-fit: cover;
-  object-position: center 49%;
+  object-position: center 14%;
 }
 
 .hero-art::after {
@@ -136,7 +136,7 @@ a:focus-visible {
     linear-gradient(0deg, #07141b81, transparent 38%);
 }
 
-.hero-inner { padding-block: 4.25rem; }
+.hero-inner { padding-block: clamp(1.5rem, 4.25svh, 4.25rem); }
 
 h1 {
   margin: 0;
@@ -160,7 +160,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: .9rem 1.45rem;
-  margin-top: clamp(2rem, 4vw, 3.8rem);
+  margin-top: clamp(1.5rem, 4svh, 3.8rem);
 }
 
 .button {
@@ -193,17 +193,8 @@ h1 {
 .button-secondary:hover { background: #183547; }
 
 .portal {
-  padding: clamp(1.7rem, 3.05vw, 3rem) 0 clamp(2.5rem, 4vw, 4rem);
+  padding-block: clamp(.85rem, 2.6svh, 2.5rem);
   background: radial-gradient(ellipse at 75% 0%, #132837, transparent 65%), #0a131b;
-}
-
-.portal h2 {
-  width: fit-content;
-  margin: 0 0 clamp(1.15rem, 2.15vw, 2.1rem);
-  border-inline-start: 4px solid var(--accent);
-  padding-inline-start: clamp(.75rem, 1.65vw, 1.65rem);
-  font-size: clamp(1.6rem, 2.9vw, 3rem);
-  line-height: 1.16;
 }
 
 .section-grid {
@@ -223,10 +214,10 @@ h1 {
   align-items: center;
   gap: clamp(.65rem, 1.5vw, 1.5rem);
   height: 100%;
-  min-height: clamp(6.7rem, 9.5vw, 9.3rem);
+  min-height: clamp(5rem, 15svh, 9.3rem);
   border: 1px solid #6394af;
   border-radius: .75rem;
-  padding: clamp(.65rem, 1.5vw, 1.5rem) clamp(.8rem, 2.15vw, 2.15rem);
+  padding: clamp(.55rem, 1.62svh, 1.5rem) clamp(.8rem, 2.15vw, 2.15rem);
   background: linear-gradient(145deg, #152938a1, #0b1720eb);
   box-shadow: inset 0 1px 0 #c9ecff32;
   font-size: clamp(1rem, 2.05vw, 2rem);
@@ -234,7 +225,7 @@ h1 {
   line-height: 1.13;
 }
 
-.section-card:hover {
+.section-card:is(:hover, :focus-visible) {
   border-color: var(--accent);
   background: #173342;
 }
@@ -329,8 +320,24 @@ h1 {
   .hero-art::after {
     background: linear-gradient(90deg, #08151ef2 0%, #091923a6 44%, #09192328 76%);
   }
+  .hero h1 { font-size: clamp(2.4rem, 5.7vw, 3.2rem); }
+  .section-card {
+    grid-template-columns: clamp(1.8rem, 5vw, 3rem) minmax(0, 1fr);
+    gap: .6rem;
+    font-size: clamp(.97rem, 1.8vw, 1.2rem);
+  }
+  .section-card span { padding-inline-start: .6rem; }
+}
+
+@media (max-width: 700px) {
   .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .section-card { font-size: clamp(1.15rem, 2.7vw, 1.65rem); }
+  .section-card { min-height: 4.4rem; }
+}
+
+@media (max-height: 690px) and (min-width: 701px) {
+  .hero h1 { font-size: clamp(2.4rem, 9.5svh, 5.5rem); }
+  .hero .subtitle { margin-top: .9rem; }
+  .section-card svg { max-width: 3.5rem; }
 }
 
 @media (max-width: 600px) {
@@ -344,18 +351,28 @@ h1 {
   }
   .site-nav a { min-height: 2.85rem; }
   .hero { display: block; min-height: 0; }
-  .hero-inner { padding-block: 2.05rem 1.6rem; }
-  .hero-art { position: relative; height: clamp(10rem, 53vw, 15rem); }
+  .hero h1 { font-size: clamp(1.95rem, 7.4vw, 2.65rem); }
+  .hero-inner { padding-block: .45rem .9rem; }
+  .hero-art { position: relative; height: clamp(5.4rem, 16svh, 10.5rem); }
   .hero-art img { object-position: 90% 50%; }
   .hero-art::after { background: linear-gradient(0deg, #081822, transparent 48%); }
-  .subtitle { margin-top: .8rem; padding-inline-start: .7rem; }
-  .hero-actions { margin-top: 1.55rem; gap: .65rem; }
-  .button { flex: 1 1 13rem; min-height: 2.9rem; }
+  .subtitle { margin-top: .5rem; padding-inline-start: .65rem; }
+  .hero-actions { margin-top: .85rem; gap: .45rem; }
+  .button { flex: 1 1 8rem; min-height: 2.75rem; padding: .5rem .55rem; font-size: clamp(.85rem, 3.65vw, 1rem); }
+  .portal { padding-block: .7rem; }
+  .section-grid { gap: .5rem; }
+  .section-card {
+    grid-template-columns: clamp(1.25rem, 5vw, 2rem) minmax(0, 1fr);
+    padding: .45rem;
+    gap: .38rem;
+    font-size: clamp(.8rem, 3.35vw, 1.02rem);
+  }
+  .section-card span { padding-inline-start: .35rem; }
 }
 
-@media (max-width: 410px) {
-  .section-grid { grid-template-columns: 1fr; }
-  .section-card { min-height: 4.8rem; }
-  .section-card br { display: none; }
-  .section-card span { border-inline-start-color: #738a99; }
+@media (max-width: 360px) {
+  .site-nav { column-gap: .35rem; }
+  .portal { padding-block: .6rem; }
+  .section-card { grid-template-columns: 1.05rem minmax(0, 1fr); min-height: 4rem; }
+  .section-card span { padding-inline-start: 0; border-inline-start: 0; }
 }
